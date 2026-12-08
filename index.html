@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Field Guide</title>
+<meta name="claude:search" content="An illustrated, interactive guide to US mortgage terms told through one borrower, Maria, who buys a $400,000 house. Move sliders to see monthly payments, APR, loan balance, adjustable rates and lien payouts change, then test yourself with flip flashcards, a quiz and a searchable A to Z glossary. Bright highlighter-on-paper look with cartoon characters and animated diagrams. A mortgage glossary, explainer and study guide for beginners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a student's notebook. Cool paper, navy ink, one loud highlighter for every key term,
+   handwritten margin notes on the cartoons. Charts use a separate validated series palette. */
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#14213d; --soft:#4a5878; --line:#d5dcea;
+  --hi:#ffe14d; --hi-ink:#14213d; --accent:#1f5fd0; --accent-soft:#e3ecfb;
+  --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
+  --skin1:#f2c9a0; --skin2:#c98d5e; --skin3:#8d5a3b; --roof:#e2574c; --wall:#fff3d6; --grass:#9ed8a3; --sky:#d9ecff;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1626; --card:#18223a; --ink:#e9eefb; --soft:#a3b0cc; --line:#2c3a5c;
+    --hi:#ffe14d; --hi-ink:#14213d; --accent:#7fb0ff; --accent-soft:#1d2c4d;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+    --wall:#f1e2bd; --grass:#3f8f57; --sky:#1b2d52; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --card:#18223a; --ink:#e9eefb; --soft:#a3b0cc; --line:#2c3a5c;
+  --hi:#ffe14d; --hi-ink:#14213d; --accent:#7fb0ff; --accent-soft:#1d2c4d;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+  --wall:#f1e2bd; --grass:#3f8f57; --sky:#1b2d52; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0;max-width:66ch}
+mark,.hl{background:linear-gradient(transparent 12%,var(--hi) 12%,var(--hi) 88%,transparent 88%);color:var(--hi-ink);padding:0 .22em;border-radius:3px;font-weight:700}
+.full{font-family:var(--hand);font-size:1.25rem;color:var(--accent);line-height:1.1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:thin}
+nav a{flex:none;font-size:.86rem;font-weight:700;text-decoration:none;color:var(--soft);padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{padding:54px 0 10px}
+.chap{font-family:var(--hand);font-size:1.4rem;color:var(--accent);display:block;margin-bottom:2px}
+.lead{font-size:1.1rem;color:var(--soft);margin-top:10px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.pop{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.eg{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:9px 12px;font-size:.95rem}
+.eg b:first-child{font-family:var(--hand);font-size:1.15rem;color:var(--accent);margin-right:4px}
+.note{font-size:.86rem;color:var(--soft)}
+.big{font-family:var(--display);font-weight:800;font-size:1.9rem;font-variant-numeric:tabular-nums;line-height:1}
+.kv{display:grid;grid-template-columns:1fr auto;gap:5px 14px;font-variant-numeric:tabular-nums}
+.kv dt{color:var(--soft)} .kv dd{margin:0;font-weight:700;text-align:right}
+.kv .tot{border-top:2px solid var(--ink);padding-top:6px;font-size:1.1rem}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:baseline}
+label{font-weight:700;font-size:.92rem;display:flex;justify-content:space-between;gap:10px}
+label output{font-variant-numeric:tabular-nums;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0 10px}
+select,input[type=search],input[type=number]{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:9px;padding:7px 10px;width:100%}
+button{font:700 .95rem var(--body);color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--hi);color:var(--hi-ink)}
+button.on{background:var(--ink);color:var(--paper)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.85rem;color:var(--soft)}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--body);fill:var(--soft);font-size:12px}
+svg .hand{font-family:var(--hand);font-size:19px;fill:var(--ink)}
+.toon .ink{fill:#14213d} .toon .line{fill:none;stroke:#14213d;stroke-width:2.5;stroke-linecap:round} .toon .sh{fill:#14213d;opacity:.12}
+.toon{width:104px}
+.who{flex-direction:row;align-items:center;gap:14px}
+.who>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+/* hero */
+header.hero{padding:34px 0 8px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:5px 10px;font-weight:700;font-variant-numeric:tabular-nums;font-size:.95rem}
+.facts small{display:block;font-weight:400;color:var(--soft);font-size:.74rem}
+@keyframes puff{0%{transform:translate(0,0) scale(.6);opacity:.9}100%{transform:translate(14px,-46px) scale(1.5);opacity:0}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.puff{animation:puff 3.2s linear infinite;transform-origin:center;transform-box:fill-box}
+.puff.b{animation-delay:1.1s}.puff.c{animation-delay:2.2s}
+.bob{animation:bob 2.6s ease-in-out infinite}
+.rays{animation:spin 40s linear infinite;transform-origin:center;transform-box:fill-box}
+/* journey */
+.track{display:flex;gap:0;overflow-x:auto;padding:6px 2px 12px}
+.stop{flex:1 0 132px;border:0;background:none;padding:0 4px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;border-radius:10px}
+.stop:hover{background:none;color:var(--ink)}
+.stop::before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:4px;background:var(--line)}
+.stop:first-child::before{display:none}
+.stop.done::before,.stop.act::before{background:var(--accent)}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:800;position:relative;z-index:1;transition:.25s}
+.stop.done .dot{border-color:var(--accent)}
+.stop.act .dot{background:var(--hi);color:var(--hi-ink);border-color:var(--ink);transform:scale(1.18)}
+.stop span{font-size:.86rem;font-weight:700;text-align:center}
+/* bars */
+.bar{display:flex;gap:2px;height:38px;border-radius:8px;overflow:hidden;background:var(--card)}
+.bar i{display:block;min-width:2px;transition:flex-basis .35s}
+.meter{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .4s}
+.pay{display:grid;grid-template-columns:150px 1fr 96px;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.pay .meter{height:26px;border-radius:7px}.pay .meter i{border-radius:7px}
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:8px 2px}
+.node{flex:1 0 150px;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.node b{font-family:var(--display)} .node small{color:var(--soft);line-height:1.3}
+.pipe{flex:0 0 128px;position:relative;align-self:center;height:34px}
+.pipe::before{content:"";position:absolute;left:4px;right:4px;top:16px;height:3px;background:var(--line)}
+.pipe i{position:absolute;top:7px;width:20px;height:20px;border-radius:50%;background:var(--hi);border:2px solid var(--ink);animation:go 2.2s linear infinite;font:800 11px/16px var(--display);text-align:center;color:var(--hi-ink);font-style:normal}
+.pipe.back i{animation-name:back;background:var(--s3)}
+.pipe small{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:.7rem;color:var(--soft);white-space:nowrap}
+@keyframes go{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 20px);opacity:0}}
+@keyframes back{0%{left:calc(100% - 20px);opacity:0}15%{opacity:1}85%{opacity:1}100%{left:0;opacity:0}}
+/* labels demo */
+.lab{font-family:ui-monospace,Consolas,monospace;font-size:.9rem;background:var(--paper);border:1.5px dashed var(--soft);border-radius:7px;padding:3px 8px;display:inline-block}
+.std{font-family:ui-monospace,Consolas,monospace;font-weight:700;background:var(--hi);color:var(--hi-ink);border-radius:7px;padding:3px 8px;display:inline-block}
+/* flashcard */
+.fc{perspective:1200px;height:270px;cursor:pointer;border:0;background:none;padding:0;width:100%}
+.fc:hover{background:none}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;text-align:center;background:var(--card);color:var(--ink);font-weight:400}
+.fc .back{transform:rotateY(180deg);background:var(--hi);color:var(--hi-ink)}
+.fc .term{font:800 2.4rem/1 var(--display)}
+.q{gap:10px}.q .opts{display:grid;gap:8px}
+.q button{text-align:left;font-weight:400;border-width:1.5px}
+.q button.right{background:var(--good);color:#fff;border-color:var(--good)}
+.q button.wrong{background:var(--crit);color:#fff;border-color:var(--crit)}
+.gl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.gl .card{padding:13px 15px;gap:4px}
+.gl h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.84rem;padding:6px 9px;border-radius:7px;max-width:240px;opacity:0;transition:opacity .12s;font-variant-numeric:tabular-nums}
+footer{padding:50px 0 60px;color:var(--soft);font-size:.9rem}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.pay{grid-template-columns:110px 1fr 84px}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Chapters"><div class="wrap">
+<a href="#people">People</a><a href="#journey">Journey</a><a href="#types">Loan types</a><a href="#payment">Payment</a><a href="#apr">Rate vs APR</a><a href="#upb">Balance</a><a href="#insurance">Insurance</a><a href="#arm">Fixed vs ARM</a><a href="#liens">Liens</a><a href="#afford">LTV, DTI, FICO</a><a href="#market">Fannie, Freddie, Ginnie</a><a href="#systems">Software</a><a href="#data">Data and MISMO</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a><a href="#glossary">Glossary</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="stack">
+    <span class="chap">One house, one borrower, every mortgage word</span>
+    <h1>Maria buys a house. <mark>You learn mortgages.</mark></h1>
+    <p class="lead">Every term in this guide is explained with the same story, so the numbers stay familiar. Move the sliders, flip the cards, take the quiz.</p>
+    <div class="facts" aria-label="Maria's numbers">
+      <span>$400,000<small>house price</small></span><span>$40,000<small>her down payment</small></span><span>$360,000<small>the loan</small></span><span>6.5%<small>interest rate</small></span><span>30 years<small>360 payments</small></span>
+    </div>
+  </div>
+  <svg viewBox="0 0 520 360" role="img" aria-label="Cartoon of Maria holding a key in front of her new house with a sold sign">
+    <rect width="520" height="360" rx="20" fill="var(--sky)"/>
+    <g class="rays" transform="translate(440 70)"><g stroke="var(--hi)" stroke-width="6" stroke-linecap="round"><path d="M0-58V-44M0 44V58M-58 0H-44M44 0H58M-41-41l10 10M31 31l10 10M-41 41l10-10M31-31l10-10"/></g></g>
+    <circle cx="440" cy="70" r="30" fill="var(--hi)"/>
+    <path d="M0 290q130-34 260-14t260-10v94H0z" fill="var(--grass)"/>
+    <circle class="puff" cx="322" cy="92" r="9" fill="#fff" opacity=".8"/><circle class="puff b" cx="322" cy="92" r="9" fill="#fff" opacity=".8"/><circle class="puff c" cx="322" cy="92" r="9" fill="#fff" opacity=".8"/>
+    <rect x="306" y="98" width="30" height="56" fill="#b9483f"/>
+    <rect x="170" y="170" width="220" height="130" fill="var(--wall)" stroke="#14213d" stroke-width="4"/>
+    <path d="M150 174 280 86l130 88z" fill="var(--roof)" stroke="#14213d" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="258" y="226" width="44" height="74" rx="4" fill="#1f5fd0" stroke="#14213d" stroke-width="4"/><circle cx="292" cy="266" r="4" fill="var(--hi)"/>
+    <g fill="#bfe3ff" stroke="#14213d" stroke-width="4"><rect x="192" y="196" width="44" height="40" rx="3"/><rect x="324" y="196" width="44" height="40" rx="3"/></g>
+    <path d="M214 196v40M192 216h44M346 196v40M324 216h44" stroke="#14213d" stroke-width="3"/>
+    <g transform="translate(418 232)"><rect x="18" y="0" width="5" height="78" fill="#14213d"/><rect x="-18" y="2" width="78" height="34" rx="5" fill="#fff" stroke="#14213d" stroke-width="4"/><text x="21" y="27" text-anchor="middle" style="font:800 20px var(--display);fill:#dc3c3d">SOLD</text></g>
+    <g class="bob" transform="translate(52 196)">
+      <ellipse cx="50" cy="128" rx="34" ry="6" fill="#14213d" opacity=".15"/>
+      <path d="M18 128c0-30 14-44 32-44s32 14 32 44z" fill="#00b894" stroke="#14213d" stroke-width="3"/>
+      <path d="M22 76c-8-40 8-62 28-62s36 22 28 62c-2-18-6-28-10-32-8 6-28 6-36 0-4 4-8 14-10 32z" fill="#3b2314"/>
+      <circle cx="50" cy="52" r="26" fill="var(--skin2)" stroke="#14213d" stroke-width="3"/>
+      <path d="M24 46c4-20 18-24 26-24s22 4 26 24c-10-8-18-12-26-12s-16 4-26 12z" fill="#3b2314"/>
+      <circle cx="41" cy="54" r="3" fill="#14213d"/><circle cx="59" cy="54" r="3" fill="#14213d"/><path d="M40 65q10 9 20 0" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M80 100l24-26" stroke="var(--skin2)" stroke-width="9" stroke-linecap="round"/>
+      <g transform="translate(104 62)" fill="none" stroke="#b8860b" stroke-width="4" stroke-linecap="round"><circle cx="0" cy="0" r="8" fill="var(--hi)"/><path d="M6 6l16 16M16 16l5-5M20 20l5-5"/></g>
+    </g>
+    <text class="hand" x="74" y="200">Maria</text><text class="hand" x="196" y="328">$400,000 house</text>
+  </svg>
+</div></header>
+
+<main>
+<section id="people"><div class="wrap stack">
+  <div><span class="chap">Chapter 1</span><h2>Who is involved</h2><p class="lead">Five jobs touch Maria's loan. The company that lends the money and the company that collects the payments are often different.</p></div>
+  <div class="grid two" id="peopleGrid"></div>
+</div></section>
+
+<section id="journey"><div class="wrap stack">
+  <div><span class="chap">Chapter 2</span><h2>The journey of a loan</h2><p class="lead">A loan passes through six stops. Press play, or click any stop.</p></div>
+  <div class="card pop">
+    <div class="track" id="track" role="tablist" aria-label="Loan journey stops"></div>
+    <div id="stopBody" class="stack" style="gap:8px" aria-live="polite"></div>
+    <div class="row"><button id="playBtn" type="button">Play the journey</button><span class="note">The loan file moves from the lender's software into the servicer's software at stop 4. That hand-off is where data gets retyped and mistakes creep in.</span></div>
+  </div>
+</div></section>
+
+<section id="types"><div class="wrap stack">
+  <div><span class="chap">Chapter 3</span><h2>Loan types and reasons to borrow</h2><p class="lead">The type says who stands behind the loan. "Backed" means a government agency covers part of the lender's loss if the borrower stops paying.</p></div>
+  <div class="grid" id="typeGrid"></div>
+  <h3 style="margin-top:8px">Why people take a loan</h3>
+  <div class="grid" id="purposeGrid"></div>
+</div></section>
+
+<section id="payment"><div class="wrap stack">
+  <div><span class="chap">Chapter 4</span><h2>The monthly payment lab</h2><p class="lead">Change anything and watch the payment rebuild. <mark>PITI</mark> is the whole bill: Principal, Interest, Taxes, Insurance.</p></div>
+  <div class="grid two">
+    <div class="card">
+      <label for="pPrice">House price <output id="oPrice"></output></label><input id="pPrice" type="range" min="150000" max="1200000" step="5000" value="400000">
+      <label for="pDown">Down payment <output id="oDown"></output></label><input id="pDown" type="range" min="0" max="40" step="0.5" value="10">
+      <label for="pRate">Interest rate <output id="oRate"></output></label><input id="pRate" type="range" min="3" max="10" step="0.125" value="6.5">
+      <label for="pEsc">Property tax + home insurance per month <output id="oEsc"></output></label><input id="pEsc" type="range" min="0" max="1500" step="25" value="500">
+      <div class="grid" style="grid-template-columns:1fr 1fr"><div><label for="pTerm">Term</label><select id="pTerm"><option value="360">30 years</option><option value="180">15 years</option></select></div><div><label for="pType">Loan type</label><select id="pType"><option>Conventional</option><option>FHA</option><option>VA</option><option>USDA</option></select></div></div>
+      <p class="note" id="pNote"></p>
+    </div>
+    <div class="card pop">
+      <div class="row" style="justify-content:space-between"><div><div class="note">Total monthly payment (PITI)</div><div class="big" id="pTotal"></div></div><div style="text-align:right"><div class="note">Loan amount</div><div class="big" id="pLoan" style="font-size:1.4rem"></div></div></div>
+      <div class="bar" id="pBar" role="img" aria-label="Payment split"></div>
+      <dl class="kv" id="pList"></dl>
+      <div class="eg"><b>How P&amp;I is found</b> A formula spreads the loan over every month so the payment never changes. Early on, most of it is interest. Each month a little more goes to principal.</div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3><mark>P&amp;I</mark></h3><span class="full">Principal and Interest</span><p>Principal pays back what Maria borrowed. Interest is the lender's charge for lending it.</p></div>
+    <div class="card"><h3><mark>Escrow</mark></h3><span class="full">not an abbreviation</span><p>A holding account. The servicer collects extra each month, then pays Maria's property tax and home insurance for her.</p></div>
+    <div class="card"><h3><mark>PITI</mark></h3><span class="full">Principal, Interest, Taxes, Insurance</span><p>P&amp;I plus escrow. This is the number that leaves Maria's bank account.</p></div>
+  </div>
+</div></section>
+
+<section id="apr"><div class="wrap stack">
+  <div><span class="chap">Chapter 5</span><h2>Interest rate vs APR</h2><p class="lead">The <mark>interest rate</mark> is the price of the money. The <mark>APR</mark> (Annual Percentage Rate) is the price of the money plus the upfront fees, written as one rate so offers can be compared.</p></div>
+  <div class="grid two">
+    <div class="card">
+      <label for="aFees">Upfront lender fees <output id="oFees"></output></label><input id="aFees" type="range" min="0" max="20000" step="250" value="6000">
+      <ol style="margin:0;padding-left:20px" id="aSteps"></ol>
+    </div>
+    <div class="card pop">
+      <div class="row" style="justify-content:space-around;text-align:center">
+        <div><div class="note">Interest rate (note rate)</div><div class="big">6.500%</div></div>
+        <div><div class="note">APR</div><div class="big" id="aApr" style="color:var(--accent)"></div></div>
+      </div>
+      <div class="eg"><b>Why it matters</b> An offer of 6.4% with $12,000 in fees can cost more than 6.5% with $2,000 in fees. The APR shows it. And in a data file, an APR column must never be loaded as the interest rate: every payment worked out from it would be wrong.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="upb"><div class="wrap stack">
+  <div><span class="chap">Chapter 6</span><h2>Original amount vs what is still owed</h2><p class="lead"><mark>UPB</mark> means Unpaid Principal Balance: what Maria still owes today. It starts equal to the original loan amount and shrinks with every payment.</p></div>
+  <div class="card pop">
+    <label for="uYear">Years since closing <output id="oYear"></output></label><input id="uYear" type="range" min="0" max="30" step="1" value="5">
+    <div id="uChart"></div>
+    <div class="grid">
+      <div><div class="note">Original loan amount (never changes)</div><div class="big">$360,000</div></div>
+      <div><div class="note">UPB at this point</div><div class="big" id="uBal" style="color:var(--accent)"></div></div>
+      <div><div class="note">Of this month's $2,275 payment</div><div id="uSplit"></div></div>
+    </div>
+    <div class="eg"><b>Why it matters</b> Mix the two up and Maria's equity is wrong. After 5 years she owes about $337,000, not $360,000. That $23,000 difference changes whether a refinance offer makes sense.</div>
+  </div>
+</div></section>
+
+<section id="insurance"><div class="wrap stack">
+  <div><span class="chap">Chapter 7</span><h2>Mortgage insurance</h2><p class="lead">It protects the lender, not Maria, if she stops paying. She pays for it. <mark>MI</mark> is the general name; each loan type has its own version.</p></div>
+  <div class="card scroll"><table>
+    <thead><tr><th>Loan type</th><th>Name</th><th>Required?</th><th>Typical cost</th><th>Can it be removed?</th></tr></thead>
+    <tbody>
+      <tr><td><b>Conventional</b></td><td><mark>PMI</mark><br><span class="full">Private Mortgage Insurance</span></td><td>Only when the down payment is under 20%</td><td>About 0.3% to 1.5% of the loan per year</td><td>Yes, once she owes 80% or less of the home's value</td></tr>
+      <tr><td><b>FHA</b></td><td><mark>MIP</mark><br><span class="full">Mortgage Insurance Premium</span></td><td>Always, whatever the down payment</td><td>1.75% of the loan upfront, plus about 0.55% per year</td><td>Usually stays for the life of the loan when under 10% down</td></tr>
+      <tr><td><b>VA</b></td><td>Funding fee</td><td>No monthly insurance</td><td>One-time fee, roughly 1.25% to 3.3% of the loan</td><td>Nothing to remove</td></tr>
+      <tr><td><b>USDA</b></td><td>Guarantee fee</td><td>Yes</td><td>1% upfront plus 0.35% per year</td><td>Stays with the loan</td></tr>
+    </tbody></table></div>
+  <div class="eg"><b>Maria</b> She put 10% down on a conventional loan, so she pays PMI. At 0.5% a year: $360,000 × 0.5% = $1,800 a year, which is $150 a month. "Private" means a private company provides it, not the government.</div>
+  <p class="note">Fee percentages are typical figures and change over time. Check current rates before relying on them.</p>
+</div></section>
+
+<section id="arm"><div class="wrap stack">
+  <div><span class="chap">Chapter 8</span><h2>Fixed rate vs ARM</h2><p class="lead">A fixed rate never changes. An <mark>ARM</mark> (Adjustable-Rate Mortgage) holds its rate for a first period, then moves on set dates written in the contract. It never changes at random, and the borrower picks fixed or ARM when applying.</p></div>
+  <div class="card pop">
+    <label for="rMkt">Where market rates go after year 5 <output id="oMkt"></output></label><input id="rMkt" type="range" min="3" max="10" step="0.25" value="8">
+    <div id="rChart"></div>
+    <p class="note" id="rNote"></p>
+    <div class="eg"><b>Reading a "5/6 ARM"</b> The 5 means the rate is fixed for 5 years. The 6 means it then adjusts every 6 months. Each new rate is a public market rate plus a set margin, and "caps" limit how far it can move at once and over the loan's life. This chart is an illustration that adjusts once a year, with a 5.75% start, a 2-point first cap, 1 point a year after, and a 5-point lifetime cap.</div>
+  </div>
+</div></section>
+
+<section id="liens"><div class="wrap stack">
+  <div><span class="chap">Chapter 9</span><h2>Liens: who gets paid first</h2><p class="lead">A <mark>lien</mark> is a legal claim on the house: "if this debt is not paid, I get paid from the sale." Maria's main loan is the first lien. Later she opens a <mark>HELOC</mark> (Home Equity Line of Credit) and borrows $20,000 for a kitchen. That is the second lien.</p></div>
+  <div class="card pop">
+    <label for="lSale">If the house had to be sold for <output id="oSale"></output></label><input id="lSale" type="range" min="250000" max="450000" step="5000" value="340000">
+    <div class="stack" style="gap:10px" id="lBars"></div>
+    <p id="lText"></p>
+    <p class="note">Selling costs are left out to keep the picture simple.</p>
+  </div>
+  <div class="eg"><b>Why second liens cost more</b> The second lender is paid only from what is left after the first. More risk, so a higher interest rate.</div>
+</div></section>
+
+<section id="afford"><div class="wrap stack">
+  <div><span class="chap">Chapter 10</span><h2>Can she afford it? LTV, DTI and FICO</h2><p class="lead">Three numbers decide most approvals.</p></div>
+  <div class="grid">
+    <div class="card"><h3><mark>LTV</mark></h3><span class="full">Loan-To-Value</span><p>Loan ÷ house value.</p><div class="eg"><b>Maria</b> $360,000 ÷ $400,000 = 90%</div><div class="meter"><i style="width:90%"></i></div><p class="note">Lower is safer for the lender. At 80% or below, a conventional loan needs no PMI.</p></div>
+    <div class="card"><h3><mark>DTI</mark></h3><span class="full">Debt-To-Income</span><p>Monthly debt payments ÷ monthly income before tax.</p>
+      <label for="dDebt">Monthly debts <output id="oDebt"></output></label><input id="dDebt" type="range" min="500" max="8000" step="100" value="3200">
+      <label for="dInc">Monthly income <output id="oInc"></output></label><input id="dInc" type="range" min="2000" max="20000" step="250" value="8000">
+      <div class="big" id="dOut"></div><div class="meter"><i id="dBar"></i></div><p class="note" id="dNote"></p></div>
+    <div class="card"><h3><mark>FICO</mark></h3><span class="full">credit score, 300 to 850</span><p>A score showing how reliably someone repays. Named after the Fair Isaac Corporation, which created it.</p>
+      <label for="fScore">Score <output id="oScore"></output></label><input id="fScore" type="range" min="300" max="850" step="5" value="740">
+      <div class="big" id="fOut"></div><p class="note">A score outside 300 to 850 in a data file (0, 999, 9999) is a placeholder, not a real score.</p></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3><mark>AVM</mark></h3><span class="full">Automated Valuation Model</span><p>A computer's estimate of a home's value. It compares recent sales of similar nearby homes, the home's size, age and rooms, tax records and local price trends.</p><div class="eg"><b>Example</b> Zillow's "Zestimate" is an AVM. Fast and cheap, but nobody visits the house, so it is less reliable than an appraisal.</div></div>
+    <div class="card"><h3><mark>Appraisal</mark></h3><span class="full">a person's valuation</span><p>A licensed appraiser inspects the home and writes a report. Lenders usually require one before lending.</p></div>
+    <div class="card"><h3><mark>Equity</mark></h3><span class="full">the part Maria owns</span><p>Home value minus what she owes.</p><div class="eg"><b>Maria</b> Home now worth $500,000, she owes $337,000. Equity = $163,000.</div></div>
+  </div>
+</div></section>
+
+<section id="market"><div class="wrap stack">
+  <div><span class="chap">Chapter 11</span><h2>Fannie Mae, Freddie Mac and Ginnie Mae</h2><p class="lead">The lender gave Maria $360,000. If it waited 30 years to get that back, it would run out of money to lend. These three organisations keep the money moving.</p></div>
+  <div class="row"><button type="button" class="on" id="mConv">Conventional loan</button><button type="button" id="mGov">FHA, VA or USDA loan</button></div>
+  <div class="card pop"><div class="flow" id="mFlow"></div><p id="mText" aria-live="polite"></p></div>
+  <div class="card scroll"><table>
+    <thead><tr><th></th><th>Fannie Mae</th><th>Freddie Mac</th><th>Ginnie Mae</th></tr></thead>
+    <tbody>
+      <tr><td><b>Full name</b></td><td>Federal National Mortgage Association</td><td>Federal Home Loan Mortgage Corporation</td><td>Government National Mortgage Association</td></tr>
+      <tr><td><b>What it is</b></td><td colspan="2">A <mark>GSE</mark>: Government-Sponsored Enterprise. A company created by Congress for a public purpose</td><td>An actual government agency</td></tr>
+      <tr><td><b>Loan types</b></td><td colspan="2">Conventional</td><td>FHA, VA, USDA</td></tr>
+      <tr><td><b>Buys the loans?</b></td><td colspan="2">Yes, then bundles and sells them to investors</td><td>No. It only guarantees bundles that lenders create</td></tr>
+      <tr><td><b>Why two of them</b></td><td colspan="2">They do the same job and compete with each other</td><td></td></tr>
+    </tbody></table></div>
+  <div class="grid">
+    <div class="card"><h3><mark>MBS</mark></h3><span class="full">Mortgage-Backed Security</span><p>Thousands of loans bundled together. Investors buy a share and receive the borrowers' payments.</p></div>
+    <div class="card"><h3><mark>Buyback</mark></h3><span class="full">also called repurchase</span><p>If Fannie or Freddie finds a serious error in a loan, the lender must buy it back. This is why wrong data is expensive.</p></div>
+    <div class="card"><h3><mark>MSR</mark></h3><span class="full">Mortgage Servicing Rights</span><p>The right to collect payments on a loan and earn a fee for it. These rights are bought and sold between servicers.</p></div>
+  </div>
+</div></section>
+
+<section id="systems"><div class="wrap stack">
+  <div><span class="chap">Chapter 12</span><h2>The software behind it</h2><p class="lead">Each stage of the loan lives in a different system. The names you will hear most:</p></div>
+  <div class="card pop"><div class="flow">
+    <div class="node"><b>CRM</b><small>Customer Relationship Management</small><small>Tracks people and sales contacts. "Call Maria in March."</small></div>
+    <div class="pipe"><small>lead becomes application</small><i></i></div>
+    <div class="node"><b>LOS</b><small>Loan Origination System</small><small>Creates the loan, application to closing. <b>Encompass</b> is the most widely used.</small></div>
+    <div class="pipe"><small>loan boarding</small><i></i></div>
+    <div class="node"><b>Servicing system</b><small>Tracks payments, escrow, balance</small><small><b>MSP</b> (Mortgage Servicing Platform) is a widely used one.</small></div>
+  </div>
+  <div class="eg"><b>ICE</b> Intercontinental Exchange is the company that owns both Encompass and MSP. It also owns the New York Stock Exchange. Think of Encompass and MSP as brand names, the way Excel is a brand of spreadsheet.</div></div>
+</div></section>
+
+<section id="data"><div class="wrap stack">
+  <div><span class="chap">Chapter 13</span><h2>The data problem, and MISMO</h2><p class="lead">Every company labels the same facts differently. Each hand-off needs someone to translate, and translation is where errors start.</p></div>
+  <div class="card pop scroll"><table>
+    <thead><tr><th>The fact</th><th>Lender A calls it</th><th>Lender B calls it</th><th>Lender C calls it</th><th>One shared name (example)</th></tr></thead>
+    <tbody id="dataRows"></tbody></table></div>
+  <div class="grid">
+    <div class="card"><h3><mark>MISMO</mark></h3><span class="full">Mortgage Industry Standards Maintenance Organization</span><p>The group that writes the industry's shared dictionary, so every system can use the same name and format for the same fact. It is part of the MBA.</p></div>
+    <div class="card"><h3><mark>MBA</mark></h3><span class="full">Mortgage Bankers Association</span><p>The industry's trade group. It runs conferences, research and lobbying.</p></div>
+    <div class="card"><h3>Traps in the data</h3><p>Rates written as <span class="lab">6.5</span> or <span class="lab">0.065</span>. Dates like <span class="lab">03/04/2024</span> that could be March or April. ZIP codes that lose a leading zero in a spreadsheet: <span class="lab">07030</span> becomes <span class="lab">7030</span>.</p></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3><mark>RESPA</mark></h3><span class="full">Real Estate Settlement Procedures Act</span><p>Federal law on how lenders and servicers must treat borrowers. Its rulebook is called Regulation X.</p></div>
+    <div class="card"><h3><mark>CFPB</mark></h3><span class="full">Consumer Financial Protection Bureau</span><p>The federal agency that enforces those rules.</p></div>
+    <div class="card"><h3><mark>HUD</mark></h3><span class="full">Department of Housing and Urban Development</span><p>The government department that contains both the FHA and Ginnie Mae.</p></div>
+  </div>
+</div></section>
+
+<section id="cards"><div class="wrap stack">
+  <div><span class="chap">Practice</span><h2>Flashcards</h2><p class="lead">Read the term, say the meaning out loud, then click the card to check. Mark the ones you know.</p></div>
+  <div class="card" style="max-width:620px">
+    <button class="fc" id="fc" type="button" aria-label="Flashcard, click to flip"><span class="in"><span class="f front"><span class="term" id="fcTerm"></span><span class="note">click to flip</span></span><span class="f back"><span class="full" id="fcFull" style="color:#14213d"></span><span id="fcDef"></span><span id="fcEg" style="font-size:.92rem"></span></span></span></button>
+    <div class="row" style="justify-content:space-between"><div class="row"><button type="button" id="fcPrev">Back</button><button type="button" id="fcNext">Next</button><button type="button" id="fcShuf">Shuffle</button></div><button type="button" id="fcKnow">I know this one</button></div>
+    <div class="meter"><i id="fcBar"></i></div><p class="note" id="fcCount"></p>
+  </div>
+</div></section>
+
+<section id="quiz"><div class="wrap stack">
+  <div><span class="chap">Practice</span><h2>Quiz</h2><p class="lead">Ten questions. Each answer explains itself.</p></div>
+  <div class="big" id="qScore"></div>
+  <div class="grid two" id="qGrid"></div>
+  <div><button type="button" id="qReset">Start the quiz again</button></div>
+</div></section>
+
+<section id="glossary"><div class="wrap stack">
+  <div><span class="chap">Reference</span><h2>Glossary, A to Z</h2></div>
+  <div style="max-width:420px"><label for="gSearch">Search a term or its meaning</label><input id="gSearch" type="search" placeholder="escrow, APR, lien..."></div>
+  <div class="gl" id="gl"></div><p class="note" id="gNone" hidden>No term matches. Try a shorter word.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap stack" style="gap:6px">
+  <p>Maria, her house and every figure here are invented for teaching. Fee percentages and programme rules are typical values and change over time.</p>
+  <p>This guide explains concepts. It is not financial, legal or lending advice.</p>
+</div></footer>
+<div id="tip" role="status"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const pmt=(P,rate,n)=>{const r=rate/1200;return r?P*r/(1-Math.pow(1+r,-n)):P/n};
+const bal=(P,rate,n,k)=>{const r=rate/1200,g=Math.pow(1+r,k);return Math.max(0,P*g-pmt(P,rate,n)*(g-1)/r)};
+const LOAN=360000,RATE=6.5,N=360,PAY=pmt(LOAN,RATE,N);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* tooltip for anything with data-tip */
+const tip=$('#tip');
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}
+  tip.textContent=t.dataset.tip;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-250)+'px';tip.style.top=(e.clientY+16)+'px'});
+
+/* ---------- cartoons ---------- */
+const HAIR={short:'M34 50c-2-22 12-32 26-32s28 10 26 32c-6-12-14-16-26-16s-20 4-26 16z',long:'M30 78c-8-40 8-62 30-62s38 22 30 62c-2-18-6-28-10-32-8 6-32 6-40 0-4 4-8 14-10 32z',curl:'M32 54c-6-26 10-38 28-38s34 12 28 38c-2-6-4-10-8-12 0-8-8-12-20-12s-20 4-20 12c-4 2-6 6-8 12z'};
+const PROP={key:'<g transform="translate(92 96)" fill="none" stroke="#b8860b" stroke-width="3.5" stroke-linecap="round"><circle r="7" fill="#ffe14d"/><path d="M5 5l13 13M13 13l4-4"/></g>',
+ coins:'<g transform="translate(90 100)" stroke="#14213d" stroke-width="2"><ellipse cy="10" rx="12" ry="5" fill="#ffe14d"/><ellipse cy="3" rx="12" ry="5" fill="#ffe14d"/><ellipse cy="-4" rx="12" ry="5" fill="#ffe14d"/></g>',
+ chat:'<g transform="translate(86 24)"><path d="M0 0h30a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H12l-8 8v-8H0a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5z" fill="#fff" stroke="#14213d" stroke-width="2"/><circle cx="6" cy="12" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="24" cy="12" r="2"/></g>',
+ lens:'<g transform="translate(92 96)" fill="none" stroke="#14213d" stroke-width="3.5" stroke-linecap="round"><circle r="9" fill="#bfe3ff"/><path d="M7 7l11 11"/></g>',
+ mail:'<g transform="translate(78 92)" stroke="#14213d" stroke-width="2" fill="#fff"><rect width="30" height="20" rx="3"/><path d="M0 2l15 11L30 2" fill="none"/></g>'};
+const person=o=>`<svg viewBox="0 0 126 132" class="toon" aria-hidden="true"><ellipse cx="60" cy="126" rx="34" ry="5" class="sh"/><path d="M28 126c0-26 14-40 32-40s32 14 32 40z" fill="${o.shirt}" stroke="#14213d" stroke-width="2.5"/>${o.hair==='long'?`<path d="${HAIR.long}" fill="${o.hc}"/>`:''}<circle cx="60" cy="54" r="26" fill="${o.skin}" stroke="#14213d" stroke-width="2.5"/><path d="${HAIR[o.hair==='long'?'short':o.hair]}" fill="${o.hc}"/><circle cx="51" cy="56" r="3" class="ink"/><circle cx="69" cy="56" r="3" class="ink"/><path d="M50 67q10 9 20 0" class="line"/>${PROP[o.prop]}</svg>`;
+const PEOPLE=[
+ {n:'Borrower',who:'Maria',d:'The person taking the loan and promising to repay it.',e:'Maria borrows $360,000 to buy her house.',a:{skin:'var(--skin2)',hair:'long',hc:'#3b2314',shirt:'#00b894',prop:'key'}},
+ {n:'Lender',who:'Sunrise Mortgage',d:'The company that provides the money. Also called the originator.',e:'Sunrise Mortgage wires $360,000 on closing day.',a:{skin:'var(--skin1)',hair:'short',hc:'#6b4a2b',shirt:'#257de0',prop:'coins'}},
+ {n:'Loan officer (LO)',who:'the guide',d:'The salesperson who helps the borrower choose and apply for a loan.',e:'The LO shows Maria a fixed-rate and an ARM option and explains each.',a:{skin:'var(--skin3)',hair:'curl',hc:'#1c1410',shirt:'#f47230',prop:'chat'}},
+ {n:'Underwriter',who:'the checker',d:'The person who decides whether the borrower can afford the loan and whether the file meets the rules.',e:'The underwriter checks Maria\'s pay slips, debts and credit score.',a:{skin:'var(--skin1)',hair:'curl',hc:'#c7c7c7',shirt:'#6a4ce2',prop:'lens'}},
+ {n:'Servicer',who:'PayWell Servicing',d:'The company that collects monthly payments, runs the escrow account and answers questions for the life of the loan.',e:'Maria sends $2,775 a month to PayWell, not to Sunrise.',a:{skin:'var(--skin2)',hair:'short',hc:'#14213d',shirt:'#ee7fac',prop:'mail'}}];
+$('#peopleGrid').innerHTML=PEOPLE.map(p=>`<div class="card who">${person(p.a)}<div><h3><mark>${p.n}</mark></h3><span class="full">${p.who}</span><p>${p.d}</p><div class="eg"><b>Example</b> ${p.e}</div></div></div>`).join('');
+
+/* ---------- journey ---------- */
+const STOPS=[
+ ['Application','Maria fills in the loan application with her income, debts and the house she wants. The loan officer enters it into the lender\'s software, the LOS.','The standard form is the Uniform Residential Loan Application, often called the 1003.'],
+ ['Underwriting','The underwriter checks everything: pay, credit score, the appraisal of the house. The answer is approve, approve with conditions, or decline.','Maria is asked for one more bank statement. That is a "condition".'],
+ ['Closing','Signing day. Maria signs the note (her promise to repay) and gets the keys. The lender sends the money. Also called funding. Creating the loan up to this point is called origination.','Closing date: the day the loan becomes real.'],
+ ['Loan boarding','The finished loan is copied from the lender\'s system into the servicer\'s system. Every field has to land in the right place.','If the rate 6.5 is boarded as 65, Maria\'s first bill is wrong.'],
+ ['Servicing','For up to 30 years the servicer collects payments, pays tax and insurance from escrow, and sends statements.','Maria pays PayWell $2,775 every month.'],
+ ['Sale or transfer','The loan is often sold to Fannie Mae or Freddie Mac, and the servicing can move to another company. Maria\'s terms do not change; only where she sends the payment.','A letter tells Maria her new servicer. That move is a servicing transfer.']];
+let stop=0,timer=null;
+const track=$('#track');
+track.innerHTML=STOPS.map((s,i)=>`<button class="stop" type="button" role="tab" data-i="${i}"><span class="dot">${i+1}</span><span>${s[0]}</span></button>`).join('');
+function showStop(i){stop=i;$$('.stop').forEach((b,j)=>{b.classList.toggle('act',j===i);b.classList.toggle('done',j<i);b.setAttribute('aria-selected',j===i)});
+  $('#stopBody').innerHTML=`<h3>${i+1}. ${STOPS[i][0]}</h3><p>${STOPS[i][1]}</p><div class="eg"><b>Example</b> ${STOPS[i][2]}</div>`}
+track.addEventListener('click',e=>{const b=e.target.closest('.stop');if(b){halt();showStop(+b.dataset.i)}});
+function halt(){clearInterval(timer);timer=null;$('#playBtn').textContent='Play the journey'}
+$('#playBtn').onclick=()=>{if(timer)return halt();$('#playBtn').textContent='Pause';showStop(0);timer=setInterval(()=>{if(stop>=STOPS.length-1)return halt();showStop(stop+1)},2600)};
+showStop(0);
+
+/* ---------- loan types ---------- */
+const TYPES=[['Conventional','no government backing','A normal loan. The lender, and later Fannie Mae or Freddie Mac, carries the risk.','Good credit and at least 3% down. PMI applies under 20% down.','Maria: 740 credit score, 10% down.'],
+ ['FHA','Federal Housing Administration','Backed by the FHA, part of the housing department. Easier to qualify for.','Lower credit scores accepted. Down payment from 3.5%. Insurance (MIP) always charged.','A first-time buyer with a 620 score and 3.5% down.'],
+ ['VA','Department of Veterans Affairs','For military members, veterans and some surviving spouses.','Often $0 down and no monthly insurance. A one-time funding fee instead.','A veteran buys a $350,000 home with nothing down.'],
+ ['USDA','United States Department of Agriculture','For homes in eligible rural areas, with household income limits.','Often $0 down. A guarantee fee upfront and yearly.','A family buys in a small farming town.']];
+$('#typeGrid').innerHTML=TYPES.map(t=>`<div class="card"><h3><mark>${t[0]}</mark></h3><span class="full">${t[1]}</span><p>${t[2]}</p><p class="note">${t[3]}</p><div class="eg"><b>Example</b> ${t[4]}</div></div>`).join('');
+const PURP=[['Purchase','to buy a home','Maria\'s loan.'],['Refinance','swap the old loan for a new one','Rates fall to 5.5%. Maria replaces her 6.5% loan and her payment drops. Also called rate-and-term or no-cash-out refinance.'],
+ ['Cash-out refinance','a bigger new loan, difference in cash','Her home is worth $500,000 and she owes $337,000. She takes a new $400,000 loan, pays off the old one and keeps about $63,000.'],
+ ['HELOC','Home Equity Line of Credit','A credit line secured by the house, like a credit card backed by the home. Maria is approved for $50,000, uses $20,000 for a kitchen and pays interest only on the $20,000.']];
+$('#purposeGrid').innerHTML=PURP.map(t=>`<div class="card"><h3><mark>${t[0]}</mark></h3><span class="full">${t[1]}</span><div class="eg"><b>Example</b> ${t[2]}</div></div>`).join('');
+
+/* ---------- payment lab ---------- */
+const MIRATE={Conventional:.5,FHA:.55,VA:0,USDA:.35};
+function payLab(){const price=+$('#pPrice').value,down=+$('#pDown').value,rate=+$('#pRate').value,esc=+$('#pEsc').value,n=+$('#pTerm').value,type=$('#pType').value;
+  const loan=price*(1-down/100),pi=pmt(loan,rate,n),int=loan*rate/1200,prin=pi-int;
+  const mi=type==='Conventional'&&down>=20?0:loan*MIRATE[type]/1200,total=pi+esc+mi,ltv=100-down;
+  $('#oPrice').value=usd(price);$('#oDown').value=down+'% = '+usd(price*down/100);$('#oRate').value=rate.toFixed(3)+'%';$('#oEsc').value=usd(esc);
+  $('#pTotal').textContent=usd(total);$('#pLoan').textContent=usd(loan);
+  const parts=[['Principal',prin,'--s1','pays down the loan'],['Interest',int,'--s2','the lender\'s charge, first month'],['Taxes and insurance (escrow)',esc,'--s3','held and paid for her'],['Mortgage insurance',mi,'--s4',type==='VA'?'none on a VA loan':'protects the lender']];
+  $('#pBar').innerHTML=parts.filter(p=>p[1]>0).map(p=>`<i style="flex:0 0 calc(${(p[1]/total*100).toFixed(2)}% - 2px);background:var(${p[2]})" data-tip="${p[0]}: ${usd(p[1])} (${(p[1]/total*100).toFixed(0)}%)"></i>`).join('');
+  $('#pList').innerHTML=parts.map(p=>`<dt><span class="sw" style="background:var(${p[2]})"></span>${p[0]} <span class="note">${p[3]}</span></dt><dd>${usd(p[1])}</dd>`).join('')+`<dt class="tot">P&amp;I only</dt><dd class="tot">${usd(pi)}</dd><dt>LTV (loan ÷ price)</dt><dd>${ltv.toFixed(1)}%</dd>`;
+  const min={Conventional:3,FHA:3.5,VA:0,USDA:0}[type];
+  $('#pNote').textContent=(down<min?`${type} loans normally need at least ${min}% down. `:'')+({Conventional:down>=20?'With 20% or more down there is no PMI.':'Under 20% down, so PMI is charged. This lab uses an example rate of 0.5% a year.',FHA:'FHA charges insurance whatever the down payment: about 0.55% a year, plus 1.75% upfront that is usually added to the loan.',VA:'No monthly insurance. A one-time funding fee is usually added to the loan.',USDA:'A 0.35% yearly fee, plus 1% upfront that is usually added to the loan.'}[type])}
+$$('#payment input,#payment select').forEach(i=>i.addEventListener('input',payLab));payLab();
+
+/* ---------- APR ---------- */
+function apr(){const fees=+$('#aFees').value;let lo=RATE,hi=30;for(let i=0;i<60;i++){const m=(lo+hi)/2;pmt(LOAN-fees,m,N)>PAY?hi=m:lo=m}
+  $('#oFees').value=usd(fees);$('#aApr').textContent=lo.toFixed(3)+'%';
+  $('#aSteps').innerHTML=`<li>Maria borrows ${usd(LOAN)} at 6.5%. Her payment is ${usd(PAY)} a month.</li><li>She pays ${usd(fees)} in fees at closing, so she really received ${usd(LOAN-fees)} of benefit.</li><li>The APR asks: what rate makes a ${usd(LOAN-fees)} loan cost ${usd(PAY)} a month?</li><li>Answer: <b>${lo.toFixed(3)}%</b>. ${fees?'More fees push it higher.':'With no fees, the APR equals the interest rate.'}</li>`}
+$('#aFees').addEventListener('input',apr);apr();
+
+/* ---------- chart helper ---------- */
+function frame(w,h,m,xmax,ymin,ymax,xt,yt,xfmt,yfmt){const x=v=>m.l+v/xmax*(w-m.l-m.r),y=v=>h-m.b-(v-ymin)/(ymax-ymin)*(h-m.t-m.b);
+  let g='';yt.forEach(v=>g+=`<line x1="${m.l}" x2="${w-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${yfmt(v)}</text>`);
+  xt.forEach(v=>g+=`<text x="${x(v)}" y="${h-m.b+18}" text-anchor="middle">${xfmt(v)}</text>`);return{x,y,g}}
+
+/* ---------- UPB ---------- */
+function upb(){const yr=+$('#uYear').value,k=yr*12,b=bal(LOAN,RATE,N,k),w=680,h=270,m={l:58,r:20,t:16,b:30};
+  const f=frame(w,h,m,30,0,LOAN,[0,5,10,15,20,25,30],[0,90000,180000,270000,360000],v=>v?'year '+v:'closing',v=>'$'+v/1000+'k');
+  let d='';for(let i=0;i<=30;i+=.5)d+=(i?'L':'M')+f.x(i).toFixed(1)+' '+f.y(bal(LOAN,RATE,N,i*12)).toFixed(1);
+  $('#uChart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Loan balance falling from $360,000 to zero over 30 years" style="touch-action:pan-y;cursor:ew-resize">${f.g}
+   <path d="${d}L${f.x(30)} ${f.y(0)}L${f.x(0)} ${f.y(0)}Z" fill="var(--s1)" opacity=".16"/><path d="${d}" fill="none" stroke="var(--s1)" stroke-width="2.5"/>
+   <line x1="${f.x(0)}" x2="${f.x(30)}" y1="${f.y(LOAN)}" y2="${f.y(LOAN)}" stroke="var(--soft)" stroke-dasharray="5 5"/><text x="${f.x(30)}" y="${f.y(LOAN)-6}" text-anchor="end">original amount $360,000</text>
+   <line x1="${f.x(yr)}" x2="${f.x(yr)}" y1="${f.y(0)}" y2="${f.y(b)}" stroke="var(--ink)" stroke-dasharray="3 4"/>
+   <circle cx="${f.x(yr)}" cy="${f.y(b)}" r="7" fill="var(--s1)" stroke="var(--card)" stroke-width="2.5"/>
+   <text x="${f.x(yr)+(yr>22?-12:12)}" y="${f.y(b)-10}" text-anchor="${yr>22?'end':'start'}" style="font-weight:700;fill:var(--ink);font-size:13px">UPB ${usd(b)}</text></svg>`;
+  const int=b*RATE/1200,pr=Math.max(0,PAY-int);
+  $('#oYear').value=yr===0?'closing day':yr+(yr===1?' year':' years');$('#uBal').textContent=usd(b);
+  $('#uSplit').innerHTML=yr>=30?'<b>Paid off.</b>':`<div class="bar" style="height:22px"><i style="flex:0 0 calc(${(pr/PAY*100).toFixed(1)}% - 2px);background:var(--s1)" data-tip="Principal ${usd(pr)}"></i><i style="flex:1;background:var(--s2)" data-tip="Interest ${usd(int)}"></i></div><span class="note"><span class="sw" style="background:var(--s1)"></span>${usd(pr)} principal <span class="sw" style="background:var(--s2);margin-left:8px"></span>${usd(int)} interest</span>`}
+$('#uYear').addEventListener('input',upb);upb();
+$('#uChart').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons)return;const r=e.currentTarget.getBoundingClientRect(),v=Math.round(((e.clientX-r.left)/r.width*680-58)/(680-78)*30);$('#uYear').value=Math.max(0,Math.min(30,v));upb()});
+
+/* ---------- ARM ---------- */
+let armData=[];
+function arm(){const T=+$('#rMkt').value,start=5.75,w=680,h=280,m={l:58,r:96,t:18,b:30};armData=[];let b=LOAN,r=start;
+  for(let y=0;y<30;y++){if(y>=5){const cap=y===5?2:1;r=Math.min(start+5,Math.max(r-cap,Math.min(r+cap,T)))}
+    const p=pmt(b,r,(30-y)*12);armData.push({y,r,p});b=bal(b,r,(30-y)*12,12)}
+  const max=Math.max(PAY,...armData.map(d=>d.p)),min=Math.min(PAY,...armData.map(d=>d.p)),lo=Math.floor(min/250)*250-250,hi=Math.ceil(max/250)*250+250;
+  const yt=[];for(let v=lo;v<=hi;v+=(hi-lo>2000?500:250))yt.push(v);
+  const f=frame(w,h,m,30,lo,hi,[0,5,10,15,20,25,30],yt,v=>v?'year '+v:'closing',usd);
+  let d='';armData.forEach((a,i)=>d+=(i?'L':'M')+f.x(a.y)+' '+f.y(a.p)+'L'+f.x(a.y+1)+' '+f.y(a.p));
+  const last=armData[29].p,gap=Math.abs(f.y(last)-f.y(PAY))<16;
+  $('#rChart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly payment over 30 years, fixed rate against adjustable rate" id="rSvg">${f.g}
+   <rect x="${f.x(0)}" y="${m.t}" width="${f.x(5)-f.x(0)}" height="${h-m.t-m.b}" fill="var(--hi)" opacity=".16"/><text x="${f.x(2.5)}" y="${m.t+14}" text-anchor="middle">ARM rate locked</text>
+   <path d="M${f.x(0)} ${f.y(PAY)}H${f.x(30)}" fill="none" stroke="var(--s1)" stroke-width="2.5"/><path d="${d}" fill="none" stroke="var(--s2)" stroke-width="2.5" stroke-linejoin="round"/>
+   <text x="${f.x(30)+8}" y="${f.y(PAY)+(gap?(last>PAY?14:-6):4)}" style="font-weight:700;fill:var(--ink)">Fixed 6.5%</text><text x="${f.x(30)+8}" y="${f.y(last)+(gap?(last>PAY?-6:14):4)}" style="font-weight:700;fill:var(--ink)">ARM</text>
+   <circle cx="${f.x(30)}" cy="${f.y(PAY)}" r="4.5" fill="var(--s1)"/><circle cx="${f.x(30)}" cy="${f.y(last)}" r="4.5" fill="var(--s2)"/>
+   <line id="rX" y1="${m.t}" y2="${h-m.b}" stroke="var(--ink)" stroke-dasharray="3 4" opacity="0"/></svg>`;
+  $('#oMkt').value=T.toFixed(2)+'%';const pk=armData.reduce((a,c)=>c.p>a.p?c:a);
+  $('#rNote').innerHTML=`<span class="sw" style="background:var(--s1)"></span>Fixed: ${usd(PAY)} every month for 30 years. <span class="sw" style="background:var(--s2);margin-left:8px"></span>ARM: starts at ${usd(armData[0].p)}, ${pk.p>armData[0].p+1?`peaks at ${usd(pk.p)} (rate ${pk.r.toFixed(2)}%)`:`falls to ${usd(armData[29].p)} (rate ${armData[29].r.toFixed(2)}%)`}. The ARM is cheaper at first; after year 5 it follows the market.`;
+  const svg=$('#rSvg');svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),v=Math.max(0,Math.min(29,Math.floor(((e.clientX-r.left)/r.width*w-m.l)/(w-m.l-m.r)*30))),a=armData[v];
+    $('#rX').setAttribute('x1',f.x(v+.5));$('#rX').setAttribute('x2',f.x(v+.5));$('#rX').setAttribute('opacity',.6);
+    tip.textContent=`Year ${v+1}: fixed ${usd(PAY)}, ARM ${usd(a.p)} at ${a.r.toFixed(2)}%`;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-250)+'px';tip.style.top=(e.clientY+16)+'px';e.stopPropagation()};
+  svg.onpointerleave=()=>{$('#rX').setAttribute('opacity',0);tip.style.opacity=0}}
+$('#rMkt').addEventListener('input',arm);arm();
+
+/* ---------- liens ---------- */
+function liens(){const s=+$('#lSale').value,first=337000,second=20000,p1=Math.min(s,first),p2=Math.min(Math.max(s-first,0),second),rest=Math.max(s-first-second,0);
+  $('#oSale').value=usd(s);
+  const row=(n,owed,paid,c)=>`<div class="pay"><b>${n}</b><div class="meter" data-tip="${n}: paid ${usd(paid)} of ${usd(owed)}"><i style="width:${paid/owed*100}%;background:var(${c})"></i></div><span>${usd(paid)}<br><span class="note">of ${usd(owed)}</span></span></div>`;
+  $('#lBars').innerHTML=row('1st lien: main loan',first,p1,'--s1')+row('2nd lien: HELOC',second,p2,'--s2')+`<div class="pay"><b>Maria keeps</b><div class="meter"><i style="width:${Math.min(100,rest/113000*100)}%;background:var(--s3)"></i></div><span>${usd(rest)}</span></div>`;
+  $('#lText').innerHTML=p1<first?`The sale does not even cover the first lien. The main lender is short by <b>${usd(first-p1)}</b> and the HELOC bank gets <b>nothing</b>.`:p2<second?`The first lien is paid in full. Only <b>${usd(p2)}</b> is left for the HELOC bank, which was owed $20,000.`:`Both lenders are paid in full and Maria keeps <b>${usd(rest)}</b>.`}
+$('#lSale').addEventListener('input',liens);liens();
+
+/* ---------- DTI / FICO ---------- */
+function dti(){const d=+$('#dDebt').value,i=+$('#dInc').value,v=d/i*100;$('#oDebt').value=usd(d);$('#oInc').value=usd(i);$('#dOut').textContent=v.toFixed(0)+'%';
+  $('#dBar').style.width=Math.min(100,v/60*100)+'%';$('#dBar').style.background=v<=36?'var(--good)':v<=45?'var(--warn)':'var(--crit)';
+  $('#dNote').textContent=v<=36?'Comfortable. Lenders like 36% or lower.':v<=45?'Workable. Many loans allow up to about 43 to 45%.':'High. Most lenders would hesitate above about 45 to 50%.'}
+$('#dDebt').addEventListener('input',dti);$('#dInc').addEventListener('input',dti);dti();
+function fico(){const s=+$('#fScore').value,b=s>=800?'Exceptional':s>=740?'Very good':s>=670?'Good':s>=580?'Fair':'Poor';$('#oScore').value=s;$('#fOut').textContent=b}
+$('#fScore').addEventListener('input',fico);fico();
+
+/* ---------- secondary market ---------- */
+function market(gov){$('#mConv').classList.toggle('on',!gov);$('#mGov').classList.toggle('on',gov);
+  const n=(b,s)=>`<div class="node"><b>${b}</b><small>${s}</small></div>`,p=(t,c='')=>`<div class="pipe ${c}"><small>${t}</small><i>$</i></div>`;
+  $('#mFlow').innerHTML=gov?n('Maria','pays every month')+p('payments')+n('Lender','bundles its FHA, VA and USDA loans itself')+p('shares of the bundle')+n('Investors','buy the bundle')+p('promise to pay','back')+n('Ginnie Mae','guarantees investors get paid. Buys nothing')
+   :n('Maria','pays every month')+p('payments')+n('Lender','sells the loan and gets its $360,000 back')+p('the loan')+n('Fannie Mae or Freddie Mac','buys it, bundles thousands, guarantees them')+p('shares of the bundle')+n('Investors','pension funds, banks');
+  $('#mText').innerHTML=gov?'For government-backed loans the <b>lender</b> makes the bundle. Ginnie Mae never owns the loans; it adds a government promise that investors will be paid on time.':'Fannie and Freddie <b>buy</b> the loan. The lender has its cash back the same month and can lend to the next family. They only buy loans that follow their rules, which is why lenders need accurate data.'}
+$('#mConv').onclick=()=>market(false);$('#mGov').onclick=()=>market(true);market(false);
+
+/* ---------- data labels ---------- */
+$('#dataRows').innerHTML=[['Interest rate','InterestRate = 6.5%','Rate = 0.065','note_rate = 6.50','NoteRatePercent'],['Loan amount','LoanAmount = 360000','Mortgage_Value = $360,000','principal = 360K','NoteAmount'],['What is still owed','(not in file)','Curr_Bal = 337000','unpaid_principal_balance','UPBAmount'],['Borrower name','BorrowerFirstName, BorrowerLastName','Borrower = "Maria Lopez"','first_name, last_name','FirstName, LastName'],['Closing date','ClosingDate = 03/04/2024','Closing_Dt = 2024-03-04','funded_on = 04-Mar-2024','one date format']]
+ .map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="lab">${r[1]}</span></td><td><span class="lab">${r[2]}</span></td><td><span class="lab">${r[3]}</span></td><td><span class="std">${r[4]}</span></td></tr>`).join('');
+
+/* ---------- glossary data: term, full form, meaning, example ---------- */
+const G=[
+['Amortization','paying a loan down on a schedule','Each fixed payment covers interest first; the rest reduces the balance.','Maria\'s first payment: $1,950 interest, $325 principal.'],
+['Appraisal','a person\'s valuation','A licensed appraiser inspects the home and reports its value.','The appraiser confirms the house is worth $400,000.'],
+['APR','Annual Percentage Rate','The yearly cost of the loan including upfront fees.','6.5% rate plus $6,000 of fees gives an APR near 6.66%.'],
+['ARM','Adjustable-Rate Mortgage','A loan whose rate is fixed at first, then changes on set dates.','A 5/6 ARM: fixed 5 years, then adjusts every 6 months.'],
+['AVM','Automated Valuation Model','A computer estimate of a home\'s value from nearby sales and property facts.','Zillow\'s Zestimate.'],
+['Borrower','the person taking the loan','Promises to repay and owns the home.','Maria.'],
+['Buyback','repurchase','When Fannie or Freddie makes a lender buy back a loan that has serious errors.','An income figure was wrong, so the lender must repurchase.'],
+['Cash-out refinance','a bigger new loan','Replace the loan with a larger one and take the difference in cash.','Owes $337,000, takes $400,000, keeps about $63,000.'],
+['CFPB','Consumer Financial Protection Bureau','Federal agency that enforces consumer lending rules.','It enforces RESPA.'],
+['Closing','signing day','The loan becomes final, money moves, keys are handed over. Also called funding.','Maria signs on March 4.'],
+['Conventional','no government backing','A loan not insured by FHA, VA or USDA.','Maria\'s loan.'],
+['CRM','Customer Relationship Management','Software for tracking customers and sales contacts.','A note to call Maria about refinancing.'],
+['DTI','Debt-To-Income','Monthly debt payments divided by monthly income.','$3,200 ÷ $8,000 = 40%.'],
+['Down payment','the borrower\'s own money','The part of the price paid in cash.','$40,000 of $400,000 is 10%.'],
+['Encompass','a brand of LOS','The most widely used loan origination system, owned by ICE.','The lender builds Maria\'s loan in it.'],
+['Equity','the part you own','Home value minus what is owed.','$500,000 − $337,000 = $163,000.'],
+['Escrow','a holding account','Money collected monthly by the servicer to pay property tax and home insurance.','$500 of Maria\'s payment goes to escrow.'],
+['Fannie Mae','Federal National Mortgage Association','A GSE that buys conventional loans from lenders and bundles them for investors.','Buys Maria\'s loan from Sunrise.'],
+['FHA','Federal Housing Administration','Government agency that insures loans for buyers with lower credit or small down payments.','3.5% down with a 620 score.'],
+['FICO','credit score, 300 to 850','A score for how reliably someone repays, from the Fair Isaac Corporation.','Maria\'s score is 740.'],
+['First lien','first in line','The claim that is paid first if the home is sold.','Maria\'s main loan.'],
+['Fixed rate','never changes','The interest rate stays the same for the whole loan.','6.5% for all 30 years.'],
+['Freddie Mac','Federal Home Loan Mortgage Corporation','A GSE doing the same job as Fannie Mae; the two compete.','Could buy Maria\'s loan instead.'],
+['Ginnie Mae','Government National Mortgage Association','A government agency that guarantees bundles of FHA, VA and USDA loans. It buys nothing.','Guarantees a bundle of FHA loans.'],
+['GSE','Government-Sponsored Enterprise','A company created by Congress for a public purpose.','Fannie Mae and Freddie Mac.'],
+['HELOC','Home Equity Line of Credit','A credit line secured by the home; interest only on what is used.','$50,000 line, $20,000 used for a kitchen.'],
+['HUD','Department of Housing and Urban Development','The department that contains the FHA and Ginnie Mae.','FHA rules come from HUD.'],
+['ICE','Intercontinental Exchange','The company that owns Encompass and MSP.','It also owns the New York Stock Exchange.'],
+['Interest rate','note rate','The yearly charge for borrowing, written on the note.','6.5%.'],
+['Lender','originator','The company that provides the money.','Sunrise Mortgage.'],
+['Lien','a legal claim on the home','The right to be paid from the sale if the debt is unpaid.','The main loan and the HELOC are both liens.'],
+['Loan boarding','lender system to servicer system','Copying a finished loan into the servicing system.','A rate of 6.5 boarded as 65 is a boarding error.'],
+['Loan officer','LO','The salesperson who guides the borrower through applying.','Explains fixed vs ARM to Maria.'],
+['LOS','Loan Origination System','Software used to create a loan from application to closing.','Encompass.'],
+['LTV','Loan-To-Value','Loan amount divided by home value.','$360,000 ÷ $400,000 = 90%.'],
+['MBA','Mortgage Bankers Association','The industry trade group.','MISMO is part of it.'],
+['MBS','Mortgage-Backed Security','A bundle of loans sold in shares to investors.','Maria\'s loan sits in a bundle with thousands of others.'],
+['MI','Mortgage Insurance','Insurance that protects the lender if the borrower defaults.','PMI and MIP are both MI.'],
+['MIP','Mortgage Insurance Premium','The FHA\'s mortgage insurance; always charged.','1.75% upfront plus about 0.55% a year.'],
+['MISMO','Mortgage Industry Standards Maintenance Organization','The body that defines shared names and formats for mortgage data.','One agreed name for the note rate.'],
+['MSP','Mortgage Servicing Platform','A widely used servicing system, owned by ICE.','PayWell records Maria\'s payments in it.'],
+['MSR','Mortgage Servicing Rights','The right to service a loan and earn a fee.','PayWell buys the rights to 10,000 loans.'],
+['Note','the IOU','The signed promise to repay, stating amount, rate and term.','Maria\'s note: $360,000 at 6.5% for 30 years.'],
+['Origination','creating the loan','Everything from application to closing.','Sunrise originates Maria\'s loan.'],
+['Original loan amount','what was borrowed','The principal at closing. It never changes.','$360,000.'],
+['P&I','Principal and Interest','The loan part of the monthly payment.','$2,275 a month.'],
+['PITI','Principal, Interest, Taxes, Insurance','The full monthly payment: P&I plus escrow.','$2,775 a month.'],
+['PMI','Private Mortgage Insurance','Insurance on conventional loans with under 20% down, from a private company.','$150 a month for Maria.'],
+['Principal','the amount borrowed','The loan itself, separate from interest.','$360,000 at the start.'],
+['Purchase loan','to buy a home','A loan used to buy, not to replace another loan.','Maria\'s loan.'],
+['Refinance','replace the loan','A new loan pays off the old one, usually for a lower rate.','6.5% replaced by 5.5%.'],
+['RESPA','Real Estate Settlement Procedures Act','Federal law on how lenders and servicers treat borrowers; its rules are Regulation X.','Requires notice before a servicing transfer.'],
+['Second lien','second in line','A claim paid only after the first lien is paid in full.','Maria\'s HELOC.'],
+['Servicer','collects the payments','Handles payments, escrow and statements for the life of the loan.','PayWell Servicing.'],
+['Servicing transfer','a new servicer','When the job of collecting payments moves to another company.','A letter tells Maria where to pay from June.'],
+['Term','how long the loan lasts','Usually given in months.','360 months is 30 years.'],
+['Underwriter','the checker','Decides whether the loan can be approved.','Checks Maria\'s income and debts.'],
+['UPB','Unpaid Principal Balance','What is still owed today.','About $337,000 after 5 years.'],
+['USDA','United States Department of Agriculture','Backs loans for homes in eligible rural areas.','$0 down in a small town.'],
+['VA','Department of Veterans Affairs','Backs loans for military members and veterans.','$0 down, no monthly insurance.']];
+
+/* glossary */
+function gloss(q=''){q=q.toLowerCase().trim();const hit=G.filter(g=>!q||g.join(' ').toLowerCase().includes(q));
+  $('#gl').innerHTML=hit.map(g=>`<div class="card"><h3><mark>${g[0]}</mark><span class="full">${g[1]}</span></h3><p>${g[2]}</p><p class="note">Example: ${g[3]}</p></div>`).join('');$('#gNone').hidden=hit.length>0}
+$('#gSearch').addEventListener('input',e=>gloss(e.target.value));gloss();
+
+/* flashcards */
+let order=G.map((_,i)=>i),at=0,known=new Set(store.get('mfg-known',[]));
+function card(){const g=G[order[at]];$('#fc').classList.remove('flip');$('#fcTerm').textContent=g[0];$('#fcFull').textContent=g[1];$('#fcDef').textContent=g[2];$('#fcEg').textContent='Example: '+g[3];
+  const k=known.has(g[0]);$('#fcKnow').textContent=k?'Marked as known (undo)':'I know this one';$('#fcKnow').classList.toggle('on',k);
+  $('#fcBar').style.width=known.size/G.length*100+'%';$('#fcCount').textContent=`Card ${at+1} of ${G.length}. You have marked ${known.size} as known.`}
+$('#fc').onclick=()=>$('#fc').classList.toggle('flip');
+$('#fcNext').onclick=()=>{at=(at+1)%G.length;card()};$('#fcPrev').onclick=()=>{at=(at-1+G.length)%G.length;card()};
+$('#fcShuf').onclick=()=>{order.sort(()=>Math.random()-.5);at=0;card()};
+$('#fcKnow').onclick=()=>{const t=G[order[at]][0];known.has(t)?known.delete(t):known.add(t);store.set('mfg-known',[...known]);card()};card();
+
+/* quiz */
+const Q=[
+['Maria borrowed $360,000. Five years later she owes $337,000. What is the $337,000 called?',['Original loan amount','UPB','APR','Escrow'],1,'UPB is the Unpaid Principal Balance: what is still owed today.'],
+['Which is always a little higher when there are fees?',['The interest rate','The APR','They are always equal','The LTV'],1,'APR includes the upfront fees, so it sits above the interest rate.'],
+['PITI stands for:',['Payment, Interest, Tax, Income','Principal, Interest, Taxes, Insurance','Principal, Insurance, Term, Interest','Property, Interest, Title, Insurance'],1,'It is P&I plus the escrow for taxes and insurance.'],
+['Maria puts 10% down on a conventional loan. What must she pay?',['PMI','MIP','A VA funding fee','Nothing extra'],0,'Private Mortgage Insurance applies to conventional loans under 20% down.'],
+['An FHA borrower puts 25% down. Is mortgage insurance still charged?',['No, 20% removes it','Yes, FHA always charges MIP','Only for the first year','Only if the score is under 700'],1,'FHA insurance applies whatever the down payment.'],
+['On a 5/6 ARM, when can the rate first change?',['Any time the lender wants','After 5 years','After 6 months','Never'],1,'Fixed for 5 years, then it adjusts every 6 months.'],
+['The house sells for less than both debts combined. Who is paid first?',['The HELOC bank','The first lien holder','They split it equally','Maria'],1,'First lien first. The second lien only gets what is left.'],
+['Which organisation does NOT buy loans?',['Fannie Mae','Freddie Mac','Ginnie Mae','All three buy loans'],2,'Ginnie Mae only guarantees bundles of FHA, VA and USDA loans.'],
+['Encompass is a:',['Servicing system','Loan origination system (LOS)','Government agency','Type of loan'],1,'It is the most widely used LOS, owned by ICE.'],
+['What does MISMO do?',['Lends money to home buyers','Collects monthly payments','Sets shared data standards for the industry','Insures FHA loans'],2,'It maintains the industry\'s shared dictionary of data names and formats.']];
+let score=0,done=0;
+function quiz(){score=0;done=0;$('#qScore').textContent='0 of 10 answered';
+  $('#qGrid').innerHTML=Q.map((q,i)=>`<div class="card q" data-q="${i}"><h3>${i+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}</div><p class="note" hidden></p></div>`).join('')}
+$('#qGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.q');if(c.dataset.done)return;c.dataset.done=1;const q=Q[+c.dataset.q],j=+b.dataset.j;
+  $$('button',c).forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add('right')});if(j!==q[2])b.classList.add('wrong');else score++;done++;
+  const n=$('.note',c);n.hidden=false;n.textContent=(j===q[2]?'Correct. ':'Not quite. ')+q[3];$('#qScore').textContent=done<10?`${done} of 10 answered, ${score} correct`:`Finished: ${score} out of 10`});
+$('#qReset').onclick=quiz;quiz();
+</script>
+</body>
+</html>
